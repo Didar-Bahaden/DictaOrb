@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a crash, audio issue, hotkey conflict, or transcription bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! Please share enough detail so we can reproduce it on Windows.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch DictaOrb
+        2. Select model ...
+        3. Press F8 while focused in ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - DictaOrb version: 0.1.0
+        - Windows version: Windows 11 23H2
+        - CPU / RAM / GPU:
+        - whisper.cpp backend: CPU or CUDA
+        - Selected model:
+    validations:
+      required: true
