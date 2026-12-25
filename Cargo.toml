@@ -1,0 +1,53 @@
+[package]
+name = "dictaorb"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+authors = ["Didar-Bahaden"]
+description = "Offline desktop voice-to-text companion for Windows with an always-on-top animated 3D orb, global hotkeys, hardware-aware Whisper model browser, and direct cursor typing."
+license = "MIT"
+repository = "https://github.com/Didar-Bahaden/dictaorb"
+homepage = "https://github.com/Didar-Bahaden/dictaorb"
+readme = "README.md"
+keywords = ["voice-to-text", "dictation", "whisper", "desktop-pet", "windows"]
+categories = ["multimedia::audio", "accessibility", "gui"]
+
+[dependencies]
+# GUI & Overlay
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "glow"] }
+egui_extras = { version = "0.29", features = ["image"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+# Audio Capture & WAV formatting
+cpal = "0.15"
+hound = "3.5"
+
+# Async runtime & Downloader
+tokio = { version = "1", features = ["rt"] }
+reqwest = { version = "0.12", default-features = false, features = ["stream", "rustls-tls"] }
+futures-util = "0.3"
+
+# Concurrency
+crossbeam-channel = "0.5"
+
+# Windows Native Win32 API (Global Hotkeys, Focus Management & SendInput)
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

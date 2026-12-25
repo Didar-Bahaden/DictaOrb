@@ -1,0 +1,40 @@
+# Rust build output & packaged releases
+/target/
+/dist/
+*.pdb
+
+# Bundled / downloaded runtime binaries & CUDA DLLs (exceed GitHub 100 MB limit)
+/engine/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Downloaded Whisper GGML weights
+/models/
+*.bin
+*.gguf
+*.part
+
+# Recorded audio & privacy-sensitive temporary files
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Windows shortcuts & OS metadata
+*.lnk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Editor & IDE metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
