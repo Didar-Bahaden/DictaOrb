@@ -4,8 +4,8 @@
 
 <br />
 
-[![CI](https://github.com/Didar-Bahaden/dictaorb/actions/workflows/ci.yml/badge.svg)](https://github.com/Didar-Bahaden/dictaorb/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Didar-Bahaden/dictaorb?include_prereleases&style=flat-square&color=00E5FF)](https://github.com/Didar-Bahaden/dictaorb/releases)
+[![CI](https://github.com/Didar-Bahaden/DictaOrb/actions/workflows/ci.yml/badge.svg)](https://github.com/Didar-Bahaden/DictaOrb/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Didar-Bahaden/DictaOrb?include_prereleases&style=flat-square&color=00E5FF)](https://github.com/Didar-Bahaden/DictaOrb/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-1E293B?style=flat-square)](#requirements)
 [![Built with Rust](https://img.shields.io/badge/Rust-1.78%2B-F59E0B?style=flat-square)](https://www.rust-lang.org/)
@@ -85,7 +85,7 @@ Most dictation tools either send your voice to a cloud API, lock you into a mont
 
 ### Option 1: Portable Release (Recommended)
 
-1. Download the latest `dictaorb-v*-windows-x64-portable.zip` from [GitHub Releases](https://github.com/Didar-Bahaden/dictaorb/releases) and extract it to any writable folder.
+1. Download the latest `dictaorb-v*-windows-x64-portable.zip` from [GitHub Releases](https://github.com/Didar-Bahaden/DictaOrb/releases) and extract it to any writable folder.
 2. Add the **`whisper.cpp` inference engine** into `engine/Release/`:
    - Download the latest Windows x64 release from [ggml-org/whisper.cpp releases](https://github.com/ggml-org/whisper.cpp/releases) (`whisper-bin-x64.zip` for CPU, or the CUDA/cuBLAS build if you have an NVIDIA GPU).
    - Extract `whisper-cli.exe` and its DLLs into `engine/Release/`.
@@ -93,6 +93,10 @@ Most dictation tools either send your voice to a cloud API, lock you into a mont
 3. Run **`dictaorb.exe`** (or double-click `run.bat`).
 4. In the launcher, pick a `Recommended` model and click **Download**.
 5. Test dictation in the **Try Voice Typing Here** sandbox, then click **Launch Floating Orb**.
+
+### Option 2: Build from Source
+
+Prefer compiling locally? Jump to [Build from Source](#build-from-source).
 
 ### Controls
 
@@ -129,15 +133,16 @@ You can also drop existing Whisper GGML `.bin` files directly into `models/` —
 
 ```mermaid
 flowchart LR
-    HK["Global Hotkey<br/>(F8 / Esc)"] --> APP["DictaOrbApp<br/>State Machine"]
-    UI["eframe / egui<br/>Launcher & 3D Orb"] <--> APP
-    APP --> AUD["AudioRecorder<br/>cpal -> 16 kHz WAV (%TEMP%)"]
-    AUD --> STT["SttEngine<br/>whisper-cli.exe (CPU / CUDA)"]
-    STT --> CLEAN["Transcript Cleanup<br/>Delete temp WAV"]
-    CLEAN --> FOC["Win32 Focus Guard<br/>WS_EX_NOACTIVATE + restore"]
-    FOC --> INJ["SendInput Injector<br/>Unicode, 2 ms pacing"]
-    HW["HardwareProfile<br/>CPU / RAM / CUDA VRAM"] --> UI
-    DL["Downloader<br/>HTTPS + HF API + sanitize"] --> APP
+    HK["Global Hotkey<br>(F8 / Esc)"] --> APP["DictaOrbApp<br>State Machine"]
+    UI["eframe / egui<br>Launcher and 3D Orb"] --> APP
+    APP --> UI
+    APP --> AUD["AudioRecorder<br>cpal to 16 kHz WAV (TEMP)"]
+    AUD --> STT["SttEngine<br>whisper-cli.exe (CPU / CUDA)"]
+    STT --> CLEAN["Transcript Cleanup<br>Delete temp WAV"]
+    CLEAN --> FOC["Win32 Focus Guard<br>WS_EX_NOACTIVATE + restore"]
+    FOC --> INJ["SendInput Injector<br>Unicode, 2 ms pacing"]
+    HW["HardwareProfile<br>CPU / RAM / CUDA VRAM"] --> UI
+    DL["Downloader<br>HTTPS + HF API + sanitize"] --> APP
 ```
 
 | Module | Purpose |
@@ -173,8 +178,8 @@ flowchart LR
 ## Build from Source
 
 ```powershell
-git clone https://github.com/Didar-Bahaden/dictaorb.git
-cd dictaorb
+git clone https://github.com/Didar-Bahaden/DictaOrb.git
+cd DictaOrb
 
 # Build optimized release binary (~3-5 MB with LTO + strip)
 cargo build --release
