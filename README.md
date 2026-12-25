@@ -2,6 +2,8 @@
 
 <img src="assets/docs/banner.png" alt="DictaOrb — Offline Voice-to-Text Orb for Windows" width="100%" />
 
+# DictaOrb — Free Offline Voice-to-Text for Windows
+
 <br />
 
 [![CI](https://github.com/Didar-Bahaden/DictaOrb/actions/workflows/ci.yml/badge.svg)](https://github.com/Didar-Bahaden/DictaOrb/actions/workflows/ci.yml)
@@ -14,7 +16,7 @@
 
 No subscriptions. No API keys. No audio leaving your machine.
 
-[Quick Start](#quick-start) · [Screenshots](#screenshots) · [Features](#features) · [Model Catalog](#model-catalog) · [Architecture](#architecture) · [Build from Source](#build-from-source) · [Contributing](#contributing)
+[Website](https://didar-bahaden.github.io/DictaOrb/) · [Quick Start](#quick-start) · [Screenshots](#screenshots) · [Features](#features) · [Model Catalog](#model-catalog) · [FAQ](#faq) · [Contributing](#contributing)
 
 </div>
 
@@ -212,6 +214,25 @@ See [packaging/README.md](packaging/README.md) for creating an optional Windows 
 - [ ] One-click `whisper.cpp` engine downloader (CPU / CUDA) on first launch
 
 Interested in tackling one? Check [CONTRIBUTING.md](CONTRIBUTING.md) or open an issue!
+
+---
+
+## FAQ
+
+**Is DictaOrb a free offline alternative to Wispr Flow or Dragon on Windows?**
+Yes. DictaOrb is MIT-licensed, free, and transcribes speech locally with `whisper.cpp` — no monthly subscription, API key, or cloud upload required.
+
+**How is DictaOrb different from Windows Voice Typing (`Win+H`)?**
+Windows Voice Typing relies on cloud speech processing. DictaOrb runs 100% locally with selectable GGML Whisper models, supports NVIDIA CUDA acceleration, searches Hugging Face for compatible models, and provides a non-activating floating 3D orb.
+
+**Does DictaOrb send audio to the cloud or collect telemetry?**
+No. Recordings are saved briefly to `%TEMP%`, transcribed locally by `whisper-cli.exe`, and deleted immediately after transcription, cancellation, or app exit. Zero telemetry.
+
+**Which Whisper model should I pick for CPU vs. NVIDIA GPU?**
+DictaOrb detects your CPU cores, RAM, NVIDIA VRAM, and CUDA DLLs automatically and tags each model as `Recommended`, `Good Fit`, or `May Be Slow`. Tiny, Base, and Small Q5 run quickly on CPU-only laptops; Large-v3 Turbo and Distil-Large-v3 excel on NVIDIA GPUs.
+
+**Which apps does DictaOrb type into?**
+Paced Win32 `SendInput` Unicode typing works across VS Code, Chrome, Discord, Slack, Notepad, and Windows terminals without stealing focus.
 
 ---
 

@@ -1,0 +1,28 @@
+# DictaOrb
+
+> Free, open-source, offline voice-to-text floating 3D orb for Windows 10/11 (x64), powered by local whisper.cpp (CUDA + CPU). Press F8, speak, press F8 again — DictaOrb transcribes locally and types straight into whichever app your cursor is in.
+
+## Key Facts
+- Website: https://didar-bahaden.github.io/DictaOrb/
+- Repository: https://github.com/Didar-Bahaden/DictaOrb
+- Latest Release: https://github.com/Didar-Bahaden/DictaOrb/releases/tag/v0.1.0
+- License: MIT (free, open source, no subscriptions, no API keys)
+- Platform: Windows 10 / Windows 11 (x64)
+- Built with: Rust, eframe/egui, cpal, reqwest, windows-rs, whisper.cpp
+- Privacy: 100% local transcription; temporary WAV files in %TEMP% are deleted immediately after transcription, cancellation, or app exit; zero telemetry.
+- Hardware support: Automatic detection for CPU cores, system RAM, NVIDIA GPU VRAM, and CUDA DLLs.
+
+## Controls
+- F8 (or left-click the floating orb): Start listening / stop and type into active cursor
+- Esc (or red close badge on hover): Cancel recording
+- Left-drag orb: Move anywhere on screen without stealing keyboard focus (WS_EX_NOACTIVATE)
+
+## Quick Start
+1. Download `dictaorb-v0.1.0-windows-x64-portable.zip` from GitHub Releases and extract to a writable folder.
+2. Download Windows x64 `whisper-cli.exe` and its DLLs from https://github.com/ggml-org/whisper.cpp/releases into `engine/Release/`.
+3. Launch `dictaorb.exe`, pick a hardware-matched Whisper GGML model (9 curated models from Tiny ~78 MB to Large-v3 Turbo ~1.62 GB, plus Hugging Face search), and press F8 to dictate.
+
+## Common Questions
+- Alternative to Wispr Flow, Superwhisper, or Dragon on Windows: Yes — DictaOrb is a free, MIT-licensed, offline local alternative with no monthly fee or cloud audio upload.
+- Difference from Windows Voice Typing (Win+H): DictaOrb runs entirely offline via local Whisper GGML models, supports NVIDIA CUDA acceleration, offers 9 curated models plus Hugging Face search, and displays a non-activating floating 3D orb.
+- Works across apps: Yes — uses paced Win32 SendInput Unicode typing across VS Code, Chrome, Discord, Slack, Notepad, and terminals.

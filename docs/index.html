@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DictaOrb — Free Offline Voice-to-Text for Windows</title>
+  <meta name="description" content="Free, open-source offline voice-to-text floating 3D orb for Windows 10/11 powered by local whisper.cpp (CUDA + CPU). Press F8, speak, and type anywhere." />
+  <link rel="canonical" href="https://didar-bahaden.github.io/DictaOrb/" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DictaOrb — Free Offline Voice-to-Text for Windows" />
+  <meta property="og:description" content="Press F8, speak, and type into any Windows app using local whisper.cpp (CUDA + CPU). MIT licensed, zero cloud, zero subscriptions." />
+  <meta property="og:url" content="https://didar-bahaden.github.io/DictaOrb/" />
+  <meta property="og:image" content="https://didar-bahaden.github.io/DictaOrb/social-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DictaOrb — Free Offline Voice-to-Text for Windows" />
+  <meta name="twitter:description" content="Offline Whisper dictation orb for Windows 10/11. No cloud, no API keys, no subscriptions. Built in Rust." />
+  <meta name="twitter:image" content="https://didar-bahaden.github.io/DictaOrb/social-preview.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DictaOrb",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "0.1.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://didar-bahaden.github.io/DictaOrb/",
+    "downloadUrl": "https://github.com/Didar-Bahaden/DictaOrb/releases/download/v0.1.0/dictaorb-v0.1.0-windows-x64-portable.zip",
+    "codeRepository": "https://github.com/Didar-Bahaden/DictaOrb",
+    "image": "https://didar-bahaden.github.io/DictaOrb/social-preview.png",
+    "description": "Free, open-source offline voice-to-text floating 3D orb for Windows 10/11 powered by local whisper.cpp (CUDA + CPU).",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is DictaOrb a free offline alternative to Wispr Flow or Dragon on Windows?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. DictaOrb is MIT-licensed, free, and runs speech recognition locally with whisper.cpp. No monthly subscription, API key, or cloud audio upload is required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is DictaOrb different from Windows Voice Typing (Win+H)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Windows Voice Typing relies on cloud speech processing. DictaOrb transcribes 100% locally with selectable GGML Whisper models, supports NVIDIA CUDA acceleration, searches Hugging Face for compatible models, and provides a non-activating floating 3D orb."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does DictaOrb send my audio anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Audio is recorded briefly to %TEMP%, transcribed locally by whisper-cli.exe, and deleted immediately after transcription, cancellation, or exit. There is zero telemetry."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Whisper model should I pick for CPU vs. NVIDIA GPU?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DictaOrb detects your CPU cores, RAM, NVIDIA VRAM, and CUDA DLLs automatically and tags each model as Recommended, Good Fit, or May Be Slow. Tiny/Base/Small Q5 fit CPU laptops well, while Large-v3 Turbo and Distil-Large-v3 shine on NVIDIA GPUs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which apps does DictaOrb type into?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DictaOrb uses paced Win32 SendInput Unicode keystrokes, so it types directly into VS Code, Chrome, Discord, Slack, Notepad, and Windows terminals without stealing focus."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121824;
+      --surface-alt: #182132;
+      --border: #232e42;
+      --text: #f1f5f9;
+      --text-2: #94a3b8;
+      --muted: #64748b;
+      --cyan: #00e5ff;
+      --cyan-dark: #071620;
+      --emerald: #10b981;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 48px 0 36px; text-align: center; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--text-2); font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    h1 { margin: 0 auto 14px; max-width: 760px; font-size: clamp(28px, 5vw, 44px); line-height: 1.15; letter-spacing: -0.02em; }
+    .lead { margin: 0 auto 26px; max-width: 640px; color: var(--text-2); font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 14px; }
+    .btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--border); }
+    .btn-primary { background: var(--cyan); color: var(--cyan-dark); border-color: var(--cyan); }
+    .btn-primary:hover { background: #48ecff; text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .btn-secondary:hover { background: var(--surface-alt); text-decoration: none; }
+    .meta { color: var(--muted); font-size: 13px; }
+    section { padding: 36px 0; border-top: 1px solid var(--border); }
+    h2 { margin: 0 0 18px; font-size: 24px; letter-spacing: -0.01em; }
+    .shots { display: grid; grid-template-columns: 2.3fr 1fr; gap: 16px; align-items: stretch; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .shot-card { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; }
+    .shot-card img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); display: block; }
+    .caption { font-size: 13px; color: var(--text-2); text-align: center; }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: center; }
+    .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .features li { padding-left: 18px; position: relative; color: var(--text-2); }
+    .features li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    .features strong { color: var(--text); }
+    .steps { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--text-2); }
+    .steps strong { color: var(--text); }
+    code { background: var(--surface-alt); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; font-size: 0.92em; color: var(--text); }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
+    th { background: var(--surface-alt); color: var(--text); font-weight: 600; }
+    td { color: var(--text-2); }
+    tr:last-child td { border-bottom: 0; }
+    .yes { color: var(--emerald); font-weight: 600; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+    summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    details p { margin: 10px 0 0; color: var(--text-2); font-size: 14.5px; }
+    footer { padding: 28px 0 42px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 13.5px; }
+    @media (max-width: 760px) {
+      .shots, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/icon.png" alt="DictaOrb logo" width="32" height="32" />
+        <span>DictaOrb · MIT Open Source</span>
+      </div>
+      <h1>Free Offline Voice-to-Text for Windows</h1>
+      <p class="lead">Press <code>F8</code>, speak, press <code>F8</code> again — DictaOrb transcribes locally with <strong>whisper.cpp</strong> (CUDA or CPU) and types straight into whichever app your cursor is in.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/Didar-Bahaden/DictaOrb/releases/download/v0.1.0/dictaorb-v0.1.0-windows-x64-portable.zip">Download v0.1.0 Portable</a>
+        <a class="btn btn-secondary" href="https://github.com/Didar-Bahaden/DictaOrb">View on GitHub</a>
+      </div>
+      <div class="meta">Windows 10 / 11 (x64) · No subscriptions · No API keys · Audio never leaves your PC</div>
+    </header>
+
+    <section aria-label="Screenshots">
+      <div class="shots">
+        <div class="card shot-card">
+          <img src="assets/launcher-ui.png" alt="DictaOrb desktop launcher with hardware-aware Whisper model browser and mic check" width="835" height="603" />
+          <div class="caption">Hardware-aware launcher with curated GGML models, Hugging Face search, mic check, and test sandbox</div>
+        </div>
+        <div class="card shot-card">
+          <img src="assets/floating-orb.png" alt="DictaOrb borderless floating 3D voice-to-text orb overlay" width="251" height="260" />
+          <div class="caption">Always-on-top 3D orb that never steals keyboard focus</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="grid-2">
+        <div>
+          <h2>Why DictaOrb?</h2>
+          <ul class="features">
+            <li><strong>100% local privacy:</strong> Recordings go to <code>%TEMP%</code> only while transcribing and are deleted immediately afterward.</li>
+            <li><strong>Zero focus stealing:</strong> Win32 <code>WS_EX_NOACTIVATE</code> keeps your editor, browser, or chat box active while clicking or dragging the orb.</li>
+            <li><strong>Direct Unicode typing:</strong> Paced <code>SendInput</code> works reliably in VS Code, Chrome, Discord, Slack, Notepad, and terminals.</li>
+            <li><strong>Hardware-aware models:</strong> Detects CPU cores, RAM, NVIDIA VRAM, and CUDA DLLs to tag each model as Recommended, Good Fit, or May Be Slow.</li>
+            <li><strong>9 curated models + HF search:</strong> One-click GGML downloads from Tiny (~78 MB) to Large-v3 Turbo (~1.62 GB), plus English-only or Auto-Detect.</li>
+          </ul>
+        </div>
+        <div class="card shot-card">
+          <img src="assets/dictaorb-states.gif" alt="Animated DictaOrb 3D states: Idle, Listening, Thinking, and Typing" width="260" height="260" />
+          <div class="caption">Idle · Listening · Thinking · Typing</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>DictaOrb vs. Alternatives</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>DictaOrb</th>
+            <th>Cloud Dictation Apps</th>
+            <th>Windows Voice Typing (Win+H)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Runs 100% offline</td><td class="yes">Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Free &amp; open source (MIT)</td><td class="yes">Yes</td><td>Rarely</td><td>Closed source</td></tr>
+          <tr><td>NVIDIA CUDA + CPU choice</td><td class="yes">Yes</td><td>N/A</td><td>No</td></tr>
+          <tr><td>Choose any Whisper GGML model</td><td class="yes">Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Non-activating floating orb</td><td class="yes">Yes</td><td>Sometimes</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Quick Start (Windows 10/11)</h2>
+      <ol class="steps">
+        <li>Download and extract <strong>dictaorb-v0.1.0-windows-x64-portable.zip</strong> to any writable folder.</li>
+        <li>Download the latest Windows x64 build from <a href="https://github.com/ggml-org/whisper.cpp/releases">whisper.cpp releases</a> (<code>whisper-bin-x64.zip</code> for CPU, or the CUDA build for NVIDIA GPUs) and extract <code>whisper-cli.exe</code> and its DLLs into <code>engine/Release/</code>.</li>
+        <li>Run <code>dictaorb.exe</code>, download a recommended model, test in the sandbox, and press <code>F8</code> anywhere to dictate.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>FAQ</h2>
+      <details>
+        <summary>Is DictaOrb a free offline alternative to Wispr Flow or Dragon on Windows?</summary>
+        <p>Yes. DictaOrb is MIT-licensed, free, and runs speech recognition locally with whisper.cpp — no monthly subscription, API key, or cloud upload required.</p>
+      </details>
+      <details>
+        <summary>How is DictaOrb different from Windows Voice Typing (Win+H)?</summary>
+        <p>Windows Voice Typing relies on cloud speech processing. DictaOrb transcribes 100% locally with selectable GGML Whisper models, supports NVIDIA CUDA acceleration, searches Hugging Face for compatible models, and provides a non-activating floating 3D orb.</p>
+      </details>
+      <details>
+        <summary>Does DictaOrb send my audio anywhere?</summary>
+        <p>No. Audio is recorded briefly to <code>%TEMP%</code>, transcribed locally by <code>whisper-cli.exe</code>, and deleted immediately after transcription, cancellation, or exit. Zero telemetry.</p>
+      </details>
+      <details>
+        <summary>Which Whisper model should I pick for CPU vs. NVIDIA GPU?</summary>
+        <p>DictaOrb inspects your CPU cores, RAM, NVIDIA VRAM, and CUDA DLLs automatically. Tiny, Base, and Small Q5 run quickly on CPU-only laptops; Large-v3 Turbo and Distil-Large-v3 shine on NVIDIA GPUs.</p>
+      </details>
+      <details>
+        <summary>Which apps does DictaOrb type into?</summary>
+        <p>DictaOrb uses paced Win32 <code>SendInput</code> Unicode keystrokes, so it types directly into VS Code, Chrome, Discord, Slack, Notepad, and Windows terminals without stealing focus.</p>
+      </details>
+    </section>
+
+    <footer>
+      DictaOrb is released under the <a href="https://github.com/Didar-Bahaden/DictaOrb/blob/main/LICENSE">MIT License</a> ·
+      <a href="https://github.com/Didar-Bahaden/DictaOrb">GitHub</a> ·
+      <a href="https://github.com/Didar-Bahaden/DictaOrb/releases">Releases</a> ·
+      <a href="llms.txt">llms.txt</a>
+    </footer>
+  </div>
+</body>
+</html>
